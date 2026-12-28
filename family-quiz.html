@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Family quiz night</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#1746a2;--deep:#0f3179;--ink:#14213d;--card:#fff;--sun:#ffd23f;--c0:#d81e5b;--c1:#c25200;--c2:#00796b;--c3:#6a3fb5}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:#fff;font:500 17px/1.45 Fredoka,"Trebuchet MS",sans-serif;overflow-x:hidden}
+h1{font-size:clamp(34px,7vw,58px);line-height:1.05;margin:0 0 10px;font-weight:700}
+h2{font-size:clamp(24px,4.5vw,42px);line-height:1.15;margin:0;font-weight:600;overflow-wrap:anywhere}
+p{margin:0 0 14px}
+button,input,select,textarea{font:inherit;color:var(--ink);border-radius:12px;border:2px solid #b9c4dc;padding:10px 14px;min-height:46px;width:100%;background:#fff}
+button{cursor:pointer;border:0;background:var(--sun);font-weight:600;width:auto}
+button.big{font-size:21px;padding:14px 28px}
+button.quiet{background:#e6ecf8}
+button.ghost{background:transparent;color:#fff;border:2px solid #ffffff88}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+.card :focus-visible{outline-color:var(--bg)}
+.flags{display:flex;height:54px;overflow:hidden;border-top:3px solid #fff}
+.flags i{flex:1 0 56px;height:44px;margin:0 3px;clip-path:polygon(0 0,100% 0,100% 72%,83% 100%,66% 72%,50% 100%,34% 72%,17% 100%,0 72%);background:radial-gradient(circle at 50% 42%,var(--bg) 0 6px,transparent 7px),radial-gradient(circle at 22% 25%,var(--bg) 0 3px,transparent 4px),radial-gradient(circle at 78% 25%,var(--bg) 0 3px,transparent 4px),var(--f)}
+#app{max-width:1100px;margin:auto;padding:22px 16px 60px}
+.card{background:var(--card);color:var(--ink);border-radius:20px;padding:20px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.center{text-align:center}
+.pin{font-size:clamp(56px,14vw,120px);font-weight:700;line-height:1;letter-spacing:.04em}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;justify-content:center}
+.names span{background:var(--deep);border-radius:99px;padding:8px 18px;font-size:20px;overflow-wrap:anywhere}
+.names .off{opacity:.45}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:18px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;color:#fff;border-radius:16px;padding:18px;min-height:84px;font-size:clamp(18px,3vw,26px);font-weight:600;width:100%;overflow-wrap:anywhere}
+.opt svg{width:38px;height:38px;flex:none;fill:#fff}
+.opt b{margin-left:auto;font-size:28px}
+.dim{opacity:.35}.right{outline:5px solid var(--sun)}
+.bar{height:16px;background:var(--deep);border-radius:9px;overflow:hidden;margin-top:18px}
+.bar i{display:block;height:100%;width:100%;background:var(--sun)}
+.board{list-style:none;margin:18px 0;padding:0;display:grid;gap:8px}
+.board li{display:flex;gap:14px;background:#fff;color:var(--ink);border-radius:14px;padding:11px 18px;font-size:20px}
+.board li:first-child{background:var(--sun)}
+.board b:last-child{margin-left:auto}
+.board span{overflow-wrap:anywhere}
+.q{border-top:2px solid #e1e7f3;padding:18px 0}
+.q .ans{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center;margin-top:8px}
+.q input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--c2)}
+.note{background:var(--deep);padding:12px 16px;border-radius:12px;margin:14px 0}
+.err{color:#fff;background:#a3123f;padding:10px 14px;border-radius:12px;margin-top:12px}
+.small{font-size:15px}
+.mood{padding:44px 16px;border-radius:24px;background:var(--deep)}
+.mood.ok{background:var(--c2)}.mood.no{background:var(--c0)}
+#qr svg,#qr img{width:190px;height:190px;background:#fff;border-radius:12px;display:block}
+a{color:inherit;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="flags" id="flags" aria-hidden="true"></div>
+<main id="app"></main>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+{
+// ---------- Words in both languages ----------
+const T={
+en:{title:'Family quiz night',join:'Join a game',pin:'Game PIN',name:'Your name',go:'Join',host:'Host a game',hostp:'Use the screen everyone can see, like a TV or laptop.',edit:'Your questions',editp:'Tap the circle beside the right answer. Changes save on this device.',time:'Seconds per question',start:'Open the game',add:'Add a question',del:'Delete',up:'Move up',paste:'Paste questions',pastep:'One question per block: the question, then 2 to 4 answers on their own lines. Put * before the right answer. Leave an empty line between questions.',replace:'Replace my questions',append:'Add to my questions',cancel:'Cancel',back:'Back',q:'Question',a:'Answer',bad:'Finish these questions first (each needs a question, 2 answers and a right answer): ',badpaste:'I could not read that. Check that each question has 2 to 4 answers and one *.',joinat:'Join at',players:'players',begin:'Start',wait:'Waiting for players…',opening:'Opening the game…',ready:'Get ready…',answers:'answers',skip:'Show answer',scores:'Scores',next:'Next question',final:'Final results',again:'Play again',in:"You're in!",look:'Watch the big screen. The game starts soon.',sent:'Answer sent!',right:'Correct!',wrong:'Not this time',late:'Time ran out',ans:'Answer',pts:'points',place:'Place',connecting:'Connecting…',re:'Reconnecting…',nogame:'No game found with that PIN. Check it and try again.',net:'Could not connect. Check the internet and try again.',lib:'The connection library did not load. Check the internet and reload.',file:'This page is open as a file on your device, so other phones cannot reach it. Put it on a website first.',ended:'The host closed the game.',win:'wins!',of:'of',quit:'End game',sure:'Tap again to end'},
+es:{title:'Noche de trivia familiar',join:'Unirse a un juego',pin:'PIN del juego',name:'Tu nombre',go:'Entrar',host:'Crear un juego',hostp:'Usa la pantalla que todos pueden ver, como la tele o una laptop.',edit:'Tus preguntas',editp:'Toca el círculo junto a la respuesta correcta. Los cambios se guardan en este dispositivo.',time:'Segundos por pregunta',start:'Abrir el juego',add:'Agregar pregunta',del:'Borrar',up:'Subir',paste:'Pegar preguntas',pastep:'Un bloque por pregunta: la pregunta y luego de 2 a 4 respuestas, cada una en su línea. Pon * antes de la correcta. Deja una línea vacía entre preguntas.',replace:'Reemplazar mis preguntas',append:'Agregar a mis preguntas',cancel:'Cancelar',back:'Atrás',q:'Pregunta',a:'Respuesta',bad:'Completa primero estas preguntas (cada una necesita pregunta, 2 respuestas y la correcta): ',badpaste:'No pude leer eso. Revisa que cada pregunta tenga de 2 a 4 respuestas y un *.',joinat:'Entra en',players:'jugadores',begin:'Empezar',wait:'Esperando jugadores…',opening:'Abriendo el juego…',ready:'Prepárense…',answers:'respuestas',skip:'Mostrar respuesta',scores:'Puntajes',next:'Siguiente pregunta',final:'Resultados finales',again:'Jugar otra vez',in:'¡Ya estás dentro!',look:'Mira la pantalla grande. El juego empieza pronto.',sent:'¡Respuesta enviada!',right:'¡Correcto!',wrong:'Esta vez no',late:'Se acabó el tiempo',ans:'Respuesta',pts:'puntos',place:'Lugar',connecting:'Conectando…',re:'Reconectando…',nogame:'No hay un juego con ese PIN. Revísalo e intenta de nuevo.',net:'No se pudo conectar. Revisa el internet e intenta de nuevo.',lib:'No cargó la conexión. Revisa el internet y recarga la página.',file:'Esta página está abierta como archivo en tu dispositivo, así que otros teléfonos no pueden entrar. Primero súbela a un sitio web.',ended:'El anfitrión cerró el juego.',win:'gana',of:'de',quit:'Terminar juego',sure:'Toca otra vez para terminar'}};
+// ---------- Starter questions: q, answers, index of the right one ----------
+const START={
+en:[['Which is the largest planet in the Solar System?',['Saturn','Jupiter','Neptune','Earth'],1],['What is the capital of Australia?',['Sydney','Melbourne','Canberra','Perth'],2],['How many legs does a spider have?',['6','8','10','12'],1],['Which country is the poinsettia flower native to?',['Mexico','Spain','Italy','Japan'],0],['Counting Rudolph, how many reindeer pull Santa\'s sleigh?',['7','8','9','12'],2],['Which is the national dish of El Salvador?',['Tacos','Arepas','Ceviche','Pupusas'],3],['Which is the largest ocean?',['Atlantic','Pacific','Indian','Arctic'],1],['A tomato is botanically a fruit.',['True','False'],0]],
+es:[['¿Cuál es el planeta más grande del sistema solar?',['Saturno','Júpiter','Neptuno','La Tierra'],1],['¿Cuál es la capital de Australia?',['Sídney','Melbourne','Canberra','Perth'],2],['¿Cuántas patas tiene una araña?',['6','8','10','12'],1],['¿De qué país es originaria la flor de Pascua?',['México','España','Italia','Japón'],0],['Contando a Rodolfo, ¿cuántos renos tiran del trineo de Santa?',['7','8','9','12'],2],['¿Cuál es el plato nacional de El Salvador?',['Tacos','Arepas','Ceviche','Pupusas'],3],['¿Cuál es el océano más grande?',['Atlántico','Pacífico','Índico','Ártico'],1],['Botánicamente, el tomate es una fruta.',['Verdadero','Falso'],0]]};
+const ICON=['<circle cx="12" cy="12" r="5"/><path d="M11 0h2v5h-2zM11 19h2v5h-2zM0 11h5v2H0zM19 11h5v2h-5zM3 4.5 4.5 3 8 6.5 6.5 8zM16 17.5l1.5-1.5 3.500 3.500-1.500 1.500zM19.500 3 21 4.500 17.500 8 16 6.500zM6.500 16 8 17.500 4.500 21 3 19.500z"/>','<path d="M15 2a10 10 0 1 0 7 14A9 9 0 0 1 15 2z"/>','<path d="m12 1 3.300 7.200 7.700.900-5.700 5.300 1.500 7.600L12 18.200 5.200 22l1.500-7.600L1 9.100l7.700-.900z"/>','<path d="M12 22C5 16 1 12 1 7.500A5.500 5.500 0 0 1 12 5a5.500 5.500 0 0 1 11 2.500C23 12 19 16 12 22z"/>'].map(p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`);
+const app=document.getElementById('app'),$=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
+const sess={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}};
+const PRE='fam-quiz-night-',READY=3000;
+let lang=store.get('fq-lang')||((navigator.language||'').startsWith('es')?'es':'en'),t=T[lang];
+document.getElementById('flags').innerHTML=Array.from({length:22},(_,i)=>`<i style="--f:${['#ff5c8a','#ffd23f','#ff8a3d','#3fd0c9','#fff'][i%5]}"></i>`).join('');
+const show=h=>{app.innerHTML=h};
+const on=(id,f)=>{const e=$(id);if(e)e.onclick=f};
+const awake=()=>{try{navigator.wakeLock?.request('screen').catch(()=>{})}catch{}};
+
+// ---------- Home ----------
+function home(msg=''){
+  t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+  const pin=(location.hash.match(/^#(\d{5})$/)||[])[1]||'';
+  show(`<div class="row"><h1 style="flex:1">${t.title}</h1><button class="ghost" id="lang">${lang=='en'?'Español':'English'}</button></div>
+  <div class="two" style="margin-top:18px"><form class="card" id="jf"><h2>${t.join}</h2>
+  <p style="margin-top:14px"><label for="pin">${t.pin}</label><input id="pin" inputmode="numeric" maxlength="5" autocomplete="off" value="${pin}"></p>
+  <p><label for="nm">${t.name}</label><input id="nm" maxlength="16" autocomplete="off" value="${esc(sess.get('fq-name')||'')}"></p>
+  <button class="big">${t.go}</button>${msg?`<div class="err" role="alert">${esc(msg)}</div>`:''}</form>
+  ${pin?'':`<div class="mood"><h2>${t.host}</h2><p style="margin:14px 0">${t.hostp}</p><button class="big" id="host">${t.host}</button></div>`}</div>`);
+  on('lang',()=>{lang=lang=='en'?'es':'en';store.set('fq-lang',lang);home()});
+  on('host',editor);
+  $('jf').onsubmit=e=>{e.preventDefault();const p=$('pin').value.trim(),n=$('nm').value.trim();
+    if(!/^\d{5}$/.test(p))return $('pin').focus();if(!n)return $('nm').focus();sess.set('fq-name',n);play(p,n)};
+}
+
+// ---------- Editor ----------
+const mk=([q,a,c])=>({q,a:[...a,'','',''].slice(0,4),c});
+function load(){try{const d=JSON.parse(store.get('fq-quiz'));if(Array.isArray(d?.qs)&&d.qs.length)return d}catch{}return{time:20,qs:START[lang].map(mk)}}
+const clean=x=>{const a=[];let c=-1;x.a.forEach((s,i)=>{if(s.trim()){if(i==x.c)c=a.length;a.push(s.trim())}});return{q:x.q.trim(),a,c}};
+function parse(txt){const out=[];
+  for(const b of txt.replace(/\r/g,'').split(/\n\s*\n/)){const l=b.split('\n').map(s=>s.trim()).filter(Boolean);if(!l.length)continue;
+    const a=l.slice(1),c=a.findIndex(s=>s[0]=='*');
+    if(a.length<2||a.length>4||a.filter(s=>s[0]=='*').length!=1)return null;
+    out.push(mk([l[0],a.map(s=>s.replace(/^\*\s*/,'')),c]))}
+  return out.length?out:null}
+function editor(){
+  const d=load(),save=()=>store.set('fq-quiz',JSON.stringify(d));
+  const draw=()=>{
+    show(`<div class="row"><h1 style="flex:1">${t.edit}</h1><button class="ghost" id="back">${t.back}</button></div>
+    ${location.protocol=='file:'?`<div class="note">${t.file}</div>`:''}
+    <div class="card"><div class="row"><label for="tm">${t.time}</label><select id="tm" style="width:auto">${[10,15,20,30,45,60].map(n=>`<option ${n==d.time?'selected':''}>${n}</option>`).join('')}</select>
+    <button class="quiet" id="pst">${t.paste}</button><button class="big" id="go" style="margin-left:auto">${t.start}</button></div>
+    <div id="pbox"></div><div id="eer"></div><p class="small" style="margin-top:14px">${t.editp}</p>
+    ${d.qs.map((x,i)=>`<div class="q"><label for="q${i}"><b>${t.q} ${i+1}</b></label><input id="q${i}" data-i="${i}" maxlength="160" value="${esc(x.q)}">
+    ${x.a.map((s,j)=>`<div class="ans"><input type="radio" name="c${i}" data-i="${i}" data-c="${j}" aria-label="${t.a} ${j+1}" ${x.c==j?'checked':''}><input data-i="${i}" data-j="${j}" id="a${i}_${j}" maxlength="80" aria-label="${t.a} ${j+1}" placeholder="${t.a} ${j+1}" value="${esc(s)}"></div>`).join('')}
+    <div class="row" style="margin-top:10px">${i?`<button class="quiet" data-up="${i}">${t.up}</button>`:''}<button class="quiet" data-del="${i}">${t.del}</button></div></div>`).join('')}
+    <button id="add">${t.add}</button></div>`);
+    $('tm').onchange=e=>{d.time=+e.target.value;save()};
+    on('back',()=>home());
+    on('add',()=>{d.qs.push(mk(['',[],0]));save();draw();$('q'+(d.qs.length-1)).focus()});
+    on('pst',()=>{$('pbox').innerHTML=`<p style="margin-top:14px"><label for="ptx">${t.pastep}</label><textarea id="ptx" rows="9"></textarea></p><div class="row"><button id="prep">${t.replace}</button><button id="papp" class="quiet">${t.append}</button><button id="pcan" class="quiet">${t.cancel}</button></div><div id="per"></div>`;
+      const use=r=>{const n=parse($('ptx').value);if(!n)return $('per').innerHTML=`<div class="err" role="alert">${t.badpaste}</div>`;d.qs=r?n:d.qs.concat(n);save();draw()};
+      on('prep',()=>use(true));on('papp',()=>use(false));on('pcan',()=>{$('pbox').innerHTML=''});$('ptx').focus()});
+    on('go',()=>{const qs=d.qs.map(clean),bad=qs.map((x,i)=>x.q&&x.a.length>1&&x.c>=0?0:i+1).filter(Boolean);
+      if(bad.length||!qs.length)return $('eer').innerHTML=`<div class="err" role="alert">${t.bad}${bad.join(', ')}</div>`;host(qs,d.time)});
+    for(const b of app.querySelectorAll('[data-del]'))b.onclick=()=>{d.qs.splice(+b.dataset.del,1);if(!d.qs.length)d.qs.push(mk(['',[],0]));save();draw()};
+    for(const b of app.querySelectorAll('[data-up]'))b.onclick=()=>{const i=+b.dataset.up;[d.qs[i-1],d.qs[i]]=[d.qs[i],d.qs[i-1]];save();draw()};
+    app.querySelector('.card').oninput=e=>{const{i,j,c}=e.target.dataset;if(i==null)return;const x=d.qs[i];if(c!=null)x.c=+c;else if(j!=null)x.a[j]=e.target.value;else x.q=e.target.value;save()};
+  };draw()}
+
+// ---------- Host ----------
+function host(qs,secs){
+  if(!window.Peer)return home(t.lib);
+  show(`<h2>${t.opening}</h2>`);awake();
+  const P=new Map();let pin,peer,stage='lobby',n=-1,end=0,timer=0,closed=false,tries=0;
+  const rank=()=>[...P.values()].sort((a,b)=>b.score-a.score);
+  const online=()=>[...P.values()].filter(p=>p.conn);
+  const viewFor=p=>{const x=qs[n],v={k:'state',s:stage,n:n+1,of:qs.length,score:p.score,name:p.name};
+    if(stage=='ready')v.q=x.q;
+    if(stage=='q')Object.assign(v,{q:x.q,a:x.a,left:Math.max(0,end-Date.now()),total:secs*1000,mine:p.pick});
+    if(stage=='reveal')Object.assign(v,{ok:p.pick===x.c,mine:p.pick,gain:p.gain,ans:x.a[x.c],icon:x.c});
+    if(stage=='reveal'||stage=='board'||stage=='end'){const r=rank();v.place=1+r.filter(o=>o.score>p.score).length;v.all=r.length}
+    return v};
+  const send=p=>{if(p.conn?.open)try{p.conn.send(viewFor(p))}catch{}};
+  const all=()=>P.forEach(send);
+  const connect=()=>{pin=String(10000+Math.floor(Math.random()*90000));peer=new Peer(PRE+pin);
+    peer.on('open',()=>{if(stage=='lobby')lobby()});
+    peer.on('disconnected',()=>{if(!closed)setTimeout(()=>{if(!closed&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
+    peer.on('error',e=>{if(e.type=='unavailable-id'&&!P.size&&tries++<5){peer.destroy();connect()}else if(!P.size&&!$('pinbox')&&['network','server-error','browser-incompatible','socket-error'].includes(e.type)){closed=true;peer.destroy();home(t.net)}});
+    peer.on('connection',c=>{let me=null;
+      c.on('data',m=>{if(!m||typeof m!='object')return;
+        if(m.k=='ping')return void c.send({k:'pong'});
+        if(m.k=='join'&&!me&&typeof m.id=='string'&&m.id.length<40){
+          me=P.get(m.id);
+          if(!me){let nm=String(m.name||'').trim().slice(0,16)||'?',b=nm,i=2;const used=new Set([...P.values()].map(p=>p.name.toLowerCase()));while(used.has(nm.toLowerCase()))nm=b+' '+i++;
+            me={name:nm,score:0,pick:null,gain:0,conn:null};P.set(m.id,me)}
+          const old=me.conn;me.conn=c;if(old&&old!==c)old.close();
+          send(me);if(stage=='lobby')people();if(stage=='q')count();return}
+        if(m.k=='pick'&&me&&stage=='q'&&m.n===n+1&&me.pick===null&&Number.isInteger(m.i)&&m.i>=0&&m.i<qs[n].a.length){
+          me.pick=m.i;const left=Math.max(0,end-Date.now());me.gain=m.i===qs[n].c?500+Math.round(500*left/(secs*1000)):0;send(me);count()}});
+      const gone=()=>{if(me&&me.conn===c){me.conn=null;if(stage=='lobby')people();if(stage=='q')count()}};
+      c.on('close',gone);c.on('error',gone)})};
+  const quit=()=>{let armed=false;on('quit',()=>{if(!armed){armed=true;$('quit').textContent=t.sure;return}
+    closed=true;clearInterval(timer);P.forEach(p=>{try{p.conn?.send({k:'bye'})}catch{}});setTimeout(()=>peer.destroy(),400);window.onbeforeunload=null;editor()})};
+  const people=()=>{const l=[...P.values()];if(!$('ppl'))return;$('ppl').innerHTML=l.length?l.map(p=>`<span class="${p.conn?'':'off'}">${esc(p.name)}</span>`).join(''):t.wait;$('cnt').textContent=l.length+' '+t.players;$('beg').disabled=!online().length};
+  function lobby(){stage='lobby';const url=location.href.split('#')[0],full=url+'#'+pin;
+    show(`<div class="two" style="align-items:center"><div><p>${t.joinat} <b><a href="${esc(full)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\//,''))}</a></b></p><div>${t.pin}</div><div class="pin" id="pinbox">${pin}</div></div><div id="qr"></div></div>
+    ${location.protocol=='file:'?`<div class="note">${t.file}</div>`:''}
+    <div class="row" style="margin-top:20px"><h2 id="cnt" style="flex:1"></h2><button class="ghost" id="quit">${t.quit}</button><button class="big" id="beg">${t.begin}</button></div><div class="names" id="ppl" aria-live="polite"></div>`);
+    if(window.qrcode&&location.protocol!='file:')try{const q=qrcode(0,'M');q.addData(full);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch{}
+    on('beg',()=>{window.onbeforeunload=e=>e.preventDefault();ask()});quit();people()}
+  function ask(){n++;P.forEach(p=>{p.pick=null;p.gain=0});stage='ready';all();
+    show(`<p>${t.q} ${n+1} ${t.of} ${qs.length}</p><div class="card center" style="padding:44px 20px"><h2>${esc(qs[n].q)}</h2></div><p class="center" style="margin-top:20px;font-size:24px">${t.ready}</p>`);
+    setTimeout(()=>{if(!closed&&stage=='ready')open()},READY)}
+  const options=(x,rev,cn)=>`<div class="opts">${x.a.map((s,i)=>`<div class="opt ${rev?(i==x.c?'right':'dim'):''}" style="background:var(--c${i})">${ICON[i]}<span>${esc(s)}</span>${rev?`<b>${cn[i]}</b>`:''}</div>`).join('')}</div>`;
+  function open(){const x=qs[n];stage='q';end=Date.now()+secs*1000;all();
+    show(`<div class="row"><p style="flex:1;margin:0">${t.q} ${n+1} ${t.of} ${qs.length}</p><b id="got"></b><button class="ghost" id="skip">${t.skip}</button></div><div class="card center" style="margin-top:14px"><h2>${esc(x.q)}</h2></div><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i id="tb"></i></div><b id="sec" style="font-size:30px;margin-top:16px;min-width:44px;text-align:right"></b></div>${options(x)}`);
+    on('skip',reveal);count();clearInterval(timer);
+    const tick=()=>{const l=end-Date.now();if(l<=0)return reveal();$('tb').style.width=l/(secs*10)+'%';$('sec').textContent=Math.ceil(l/1000)};timer=setInterval(tick,100);tick()}
+  function count(){const o=online(),g=[...P.values()].filter(p=>p.pick!==null).length;if($('got'))$('got').textContent=g+' '+t.answers;if(o.length&&o.every(p=>p.pick!==null))reveal()}
+  function reveal(){if(stage!='q')return;clearInterval(timer);stage='reveal';P.forEach(p=>p.score+=p.gain);all();const x=qs[n],cn=x.a.map((_,i)=>[...P.values()].filter(p=>p.pick===i).length);
+    show(`<div class="card center"><h2>${esc(x.q)}</h2></div>${options(x,true,cn)}<div class="center" style="margin-top:22px"><button class="big" id="nx">${n+1<qs.length?t.scores:t.final}</button></div>`);
+    on('nx',n+1<qs.length?board:finish);$('nx').focus()}
+  const list=k=>`<ol class="board">${rank().slice(0,k).map(p=>`<li><b>${1+rank().filter(o=>o.score>p.score).length}</b><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`;
+  function board(){stage='board';all();show(`<h1>${t.scores}</h1>${list(8)}<div class="row"><button class="big" id="nx">${t.next}</button><button class="ghost" id="quit">${t.quit}</button></div>`);on('nx',ask);quit();$('nx').focus()}
+  function finish(){stage='end';all();window.onbeforeunload=null;const r=rank(),w=r.filter(p=>p.score==r[0]?.score).map(p=>esc(p.name)).join(' + ');
+    show(`<div class="center"><h1>${w} ${t.win}</h1></div>${list(999)}<div class="row"><button class="big" id="ag">${t.again}</button><button class="ghost" id="quit">${t.quit}</button></div>`);
+    on('ag',()=>{n=-1;P.forEach((p,id)=>{p.score=0;p.pick=null;p.gain=0;if(!p.conn)P.delete(id)});lobby();all()});quit()}
+  connect()}
+
+// ---------- Player ----------
+function play(pin,name){
+  if(!window.Peer)return home(t.lib);
+  let id=sess.get('fq-id');if(!id){id=Math.random().toString(36).slice(2)+Date.now().toString(36);sess.set('fq-id',id)}
+  let peer=null,conn=null,seen=false,over=false,fails=0,retry=0,guard=0,alive=Date.now(),raf=0,last=null;
+  show(`<div class="mood center"><h2>${t.connecting}</h2></div>`);awake();
+  const stop=msg=>{over=true;clearInterval(beat);clearTimeout(retry);clearTimeout(guard);clearInterval(raf);peer?.destroy();home(msg)};
+  const again=()=>{if(over)return;clearTimeout(guard);clearTimeout(retry);if(!seen&&++fails>2)return stop(t.net);
+    if(seen){clearInterval(raf);show(`<div class="mood center"><h2>${t.re}</h2></div>`)}retry=setTimeout(dial,seen?1500:500)};
+  function dial(){if(over)return;const old=peer;peer=null;conn=null;old?.destroy();const p=peer=new Peer();
+    guard=setTimeout(()=>{if(p===peer)again()},12000);
+    p.on('open',()=>{if(p!==peer)return;const c=conn=p.connect(PRE+pin,{reliable:true});
+      c.on('open',()=>{clearTimeout(guard);alive=Date.now();c.send({k:'join',id,name})});
+      c.on('data',m=>{if(c!==conn||!m)return;alive=Date.now();if(m.k=='state'){seen=true;fails=0;view(m)}if(m.k=='bye')stop(t.ended)});
+      c.on('close',()=>{if(c===conn)again()})});
+    p.on('error',e=>{if(p!==peer)return;if(e.type=='peer-unavailable'&&!seen)return stop(t.nogame);again()})}
+  const beat=setInterval(()=>{if(!conn?.open)return;if(Date.now()-alive>11000){alive=Date.now();return again()}try{conn.send({k:'ping'})}catch{}},3000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!over)awake()});
+  function view(m){last=m;clearInterval(raf);const foot=`<div class="row" style="margin-top:18px"><b style="flex:1">${esc(m.name)}</b><b>${m.score|0} ${t.pts}</b></div>`;
+    const mood=(h,p='',c='')=>show(`<div class="mood center ${c}"><h1>${h}</h1><p style="font-size:21px;margin:0">${p}</p></div>${foot}`);
+    if(m.s=='lobby')return mood(t.in,t.look);
+    if(m.s=='ready')return mood(t.ready,esc(m.q));
+    if(m.s=='q'){if(m.mine!==null)return mood(t.sent);
+      show(`<p>${t.q} ${m.n|0} ${t.of} ${m.of|0}</p><h2>${esc(m.q)}</h2><div class="bar"><i id="tb"></i></div><div class="opts">${m.a.slice(0,4).map((s,i)=>`<button class="opt" data-p="${i}" style="background:var(--c${i})">${ICON[i]}<span>${esc(s)}</span></button>`).join('')}</div>${foot}`);
+      const e=Date.now()+m.left,f=()=>{const b=$('tb');if(b)b.style.width=Math.max(0,(e-Date.now())/m.total*100)+'%'};raf=setInterval(f,100);f();
+      for(const b of app.querySelectorAll('[data-p]'))b.onclick=()=>{if(!conn?.open)return;conn.send({k:'pick',n:m.n,i:+b.dataset.p});for(const o of app.querySelectorAll('[data-p]')){o.disabled=true;o.classList.toggle('dim',o!==b)}};
+      return}
+    if(m.s=='reveal')return mood(m.ok?t.right:m.mine===null?t.late:t.wrong,m.ok?`+${m.gain|0} ${t.pts}`:`${t.ans}: ${esc(m.ans)}`,m.ok?'ok':'no');
+    mood(`${t.place} ${m.place|0} ${t.of} ${m.all|0}`,m.s=='end'?t.final:'')}
+  dial()}
+home();
+}
+</script>
+</body>
+</html>
