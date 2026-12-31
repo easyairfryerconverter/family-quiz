@@ -57,6 +57,13 @@ button:disabled{opacity:.5;cursor:default}
 #conf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 @keyframes rise{from{opacity:0;transform:translateY(70px)}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}}
+.modes button[aria-pressed=false]{background:transparent;color:#fff;border:2px solid #ffffff88}
+.teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px;margin-top:18px}
+.team{background:var(--tc);color:var(--ink);border-radius:16px;padding:12px}
+.team h3{margin:0 0 8px;font-size:21px}
+.team button{display:block;width:100%;text-align:left;background:#ffffffb3;margin-top:6px;overflow-wrap:anywhere}
+.team .off{opacity:.45}
+.chip{display:inline-block;background:var(--tc);color:var(--ink);border-radius:12px;padding:2px 14px}
 .q{border-top:2px solid #e1e7f3;padding:18px 0}
 .q .ans{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center;margin-top:8px}
 .q input[type=radio]{width:24px;height:24px;min-height:0;accent-color:var(--c2)}
@@ -100,8 +107,8 @@ tazumal:"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAkGBwgHBgkIBwgK
 {
 // ---------- Words in both languages ----------
 const T={
-en:{title:'Family quiz night',join:'Join a game',pin:'Game PIN',name:'Your name',go:'Join',host:'Host a game',hostp:'Use the screen everyone can see, like a TV or laptop.',edit:'Your questions',editp:'Tap the circle beside the right answer. Changes save on this device.',time:'Seconds per question',start:'Open the game',add:'Add a question',del:'Delete',up:'Move up',paste:'Paste questions',pastep:'One question per block: the question, then 2 to 4 answers on their own lines. Put * before the right answer. Leave an empty line between questions.',replace:'Replace my questions',append:'Add to my questions',cancel:'Cancel',back:'Back',q:'Question',a:'Answer',bad:'Finish these questions first (a question needs its text, 2 answers and a right answer; a puzzle needs a picture): ',badpaste:'I could not read that. Check that each question has 2 to 4 answers and one *.',joinat:'Join at',players:'players',begin:'Start',wait:'Waiting for players…',opening:'Opening the game…',ready:'Get ready…',answers:'answers',skip:'Show answer',scores:'Scores',next:'Next question',final:'Final results',again:'Play again',in:"You're in!",look:'Watch the big screen. The game starts soon.',sent:'Answer sent!',right:'Correct!',wrong:'Not this time',late:'Time ran out',ans:'Answer',pts:'points',place:'Place',connecting:'Connecting…',re:'Reconnecting…',nogame:'No game found with that PIN. Check it and try again.',net:'Could not connect. Check the internet and try again.',lib:'The connection library did not load. Check the internet and reload.',file:'This page is open as a file on your device, so other phones cannot reach it. Put it on a website first.',ended:'The host closed the game.',win:'wins!',of:'of',quit:'End game',sure:'Tap again to end',img:'Add picture',chg:'Change picture',rem:'Remove picture',badimg:'That picture could not be opened. Try a JPG or PNG.',lists:'Your question lists',listsp:'Choose a list to play, or make a new one.',newl:'New list',lname:'List name',play:'Play',ed:'Edit',nq:'questions',mine:'My questions',gen:'General knowledge',sv:'Salvadoran culture',wo:'World culture',hp:'Harry Potter',di:'Disney movies for kids',unn:'Untitled list',dsure:'Tap again to delete',nospace:'There is no space left. Delete a list or some pictures first.',addp:'Add a puzzle',pz:'Puzzle',pzp:'The picture is scrambled on every phone. The first player to fix it wins 1000 points.',pcs:'Pieces',ptitle:'Fix the picture!',load:'Sending the picture to the phones…',how:'Tap two pieces to swap them.',first:'fixed it first!',you:'You fixed it first!',nobody:'Nobody fixed it in time',full:'There is no space left to save this picture. Remove another picture first.'},
-es:{title:'Noche de trivia familiar',join:'Unirse a un juego',pin:'PIN del juego',name:'Tu nombre',go:'Entrar',host:'Crear un juego',hostp:'Usa la pantalla que todos pueden ver, como la tele o una laptop.',edit:'Tus preguntas',editp:'Toca el círculo junto a la respuesta correcta. Los cambios se guardan en este dispositivo.',time:'Segundos por pregunta',start:'Abrir el juego',add:'Agregar pregunta',del:'Borrar',up:'Subir',paste:'Pegar preguntas',pastep:'Un bloque por pregunta: la pregunta y luego de 2 a 4 respuestas, cada una en su línea. Pon * antes de la correcta. Deja una línea vacía entre preguntas.',replace:'Reemplazar mis preguntas',append:'Agregar a mis preguntas',cancel:'Cancelar',back:'Atrás',q:'Pregunta',a:'Respuesta',bad:'Completa primero estas preguntas (una pregunta necesita su texto, 2 respuestas y la correcta; un rompecabezas necesita una imagen): ',badpaste:'No pude leer eso. Revisa que cada pregunta tenga de 2 a 4 respuestas y un *.',joinat:'Entra en',players:'jugadores',begin:'Empezar',wait:'Esperando jugadores…',opening:'Abriendo el juego…',ready:'Prepárense…',answers:'respuestas',skip:'Mostrar respuesta',scores:'Puntajes',next:'Siguiente pregunta',final:'Resultados finales',again:'Jugar otra vez',in:'¡Ya estás dentro!',look:'Mira la pantalla grande. El juego empieza pronto.',sent:'¡Respuesta enviada!',right:'¡Correcto!',wrong:'Esta vez no',late:'Se acabó el tiempo',ans:'Respuesta',pts:'puntos',place:'Lugar',connecting:'Conectando…',re:'Reconectando…',nogame:'No hay un juego con ese PIN. Revísalo e intenta de nuevo.',net:'No se pudo conectar. Revisa el internet e intenta de nuevo.',lib:'No cargó la conexión. Revisa el internet y recarga la página.',file:'Esta página está abierta como archivo en tu dispositivo, así que otros teléfonos no pueden entrar. Primero súbela a un sitio web.',ended:'El anfitrión cerró el juego.',win:'gana',of:'de',quit:'Terminar juego',sure:'Toca otra vez para terminar',img:'Agregar imagen',chg:'Cambiar imagen',rem:'Quitar imagen',badimg:'No se pudo abrir esa imagen. Prueba con JPG o PNG.',lists:'Tus listas de preguntas',listsp:'Elige una lista para jugar o crea una nueva.',newl:'Nueva lista',lname:'Nombre de la lista',play:'Jugar',ed:'Editar',nq:'preguntas',mine:'Mis preguntas',gen:'Conocimiento general',sv:'Cultura salvadoreña',wo:'Cultura mundial',hp:'Harry Potter',di:'Películas de Disney para niños',unn:'Lista sin nombre',dsure:'Toca otra vez para borrar',nospace:'No queda espacio. Borra una lista o algunas imágenes primero.',addp:'Agregar rompecabezas',pz:'Rompecabezas',pzp:'La imagen sale revuelta en cada teléfono. El primero en armarla gana 1000 puntos.',pcs:'Piezas',ptitle:'¡Arma la imagen!',load:'Enviando la imagen a los teléfonos…',how:'Toca dos piezas para cambiarlas de lugar.',first:'la armó primero',you:'¡La armaste primero!',nobody:'Nadie la armó a tiempo',full:'No queda espacio para guardar esta imagen. Quita otra primero.'}};
+en:{title:'Family quiz night',join:'Join a game',pin:'Game PIN',name:'Your name',go:'Join',host:'Host a game',hostp:'Use the screen everyone can see, like a TV or laptop.',edit:'Your questions',editp:'Tap the circle beside the right answer. Changes save on this device.',tteam:'Team games always give 45 seconds.',time:'Seconds per question',start:'Open the game',add:'Add a question',del:'Delete',up:'Move up',paste:'Paste questions',pastep:'One question per block: the question, then 2 to 4 answers on their own lines. Put * before the right answer. Leave an empty line between questions.',replace:'Replace my questions',append:'Add to my questions',cancel:'Cancel',back:'Back',q:'Question',a:'Answer',bad:'Finish these questions first (a question needs its text, 2 answers and a right answer; a puzzle needs a picture): ',badpaste:'I could not read that. Check that each question has 2 to 4 answers and one *.',joinat:'Join at',players:'players',begin:'Start',wait:'Waiting for players…',opening:'Opening the game…',ready:'Get ready…',answers:'answers',skip:'Show answer',scores:'Scores',next:'Next question',final:'Final results',again:'Play again',in:"You're in!",look:'Watch the big screen. The game starts soon.',sent:'Answer sent!',right:'Correct!',wrong:'Not this time',late:'Time ran out',ans:'Answer',pts:'points',place:'Place',connecting:'Connecting…',re:'Reconnecting…',nogame:'No game found with that PIN. Check it and try again.',net:'Could not connect. Check the internet and try again.',lib:'The connection library did not load. Check the internet and reload.',file:'This page is open as a file on your device, so other phones cannot reach it. Put it on a website first.',ended:'The host closed the game.',win:'wins!',of:'of',quit:'End game',sure:'Tap again to end',img:'Add picture',chg:'Change picture',rem:'Remove picture',badimg:'That picture could not be opened. Try a JPG or PNG.',lists:'Your question lists',listsp:'Choose a list to play, or make a new one.',newl:'New list',lname:'List name',play:'Play',ed:'Edit',nq:'questions',mine:'My questions',gen:'General knowledge',sv:'Salvadoran culture',wo:'World culture',hp:'Harry Potter',di:'Disney movies for kids',unn:'Untitled list',dsure:'Tap again to delete',nospace:'There is no space left. Delete a list or some pictures first.',addp:'Add a puzzle',pz:'Puzzle',pzp:'The picture is scrambled on every phone. The first player to fix it wins 1000 points.',pcs:'Pieces',ptitle:'Fix the picture!',solo:'Everyone for themselves',t3:'Teams of 3',t4:'Teams of 4',mix:'Mix the teams',move:'Tap a name to move that person to the next team. If the numbers do not divide evenly, some teams have one person less, but the scores stay fair.',tn:['Red team','Blue team','Green team','Yellow team','Purple team','Orange team','Pink team','Turquoise team','White team','Brown team'],yt:'Your team',ytf:'Your team fixed it first!',load:'Sending the picture to the phones…',how:'Tap two pieces to swap them.',first:'fixed it first!',you:'You fixed it first!',nobody:'Nobody fixed it in time',full:'There is no space left to save this picture. Remove another picture first.'},
+es:{title:'Noche de trivia familiar',join:'Unirse a un juego',pin:'PIN del juego',name:'Tu nombre',go:'Entrar',host:'Crear un juego',hostp:'Usa la pantalla que todos pueden ver, como la tele o una laptop.',edit:'Tus preguntas',editp:'Toca el círculo junto a la respuesta correcta. Los cambios se guardan en este dispositivo.',tteam:'En equipos siempre son 45 segundos.',time:'Segundos por pregunta',start:'Abrir el juego',add:'Agregar pregunta',del:'Borrar',up:'Subir',paste:'Pegar preguntas',pastep:'Un bloque por pregunta: la pregunta y luego de 2 a 4 respuestas, cada una en su línea. Pon * antes de la correcta. Deja una línea vacía entre preguntas.',replace:'Reemplazar mis preguntas',append:'Agregar a mis preguntas',cancel:'Cancelar',back:'Atrás',q:'Pregunta',a:'Respuesta',bad:'Completa primero estas preguntas (una pregunta necesita su texto, 2 respuestas y la correcta; un rompecabezas necesita una imagen): ',badpaste:'No pude leer eso. Revisa que cada pregunta tenga de 2 a 4 respuestas y un *.',joinat:'Entra en',players:'jugadores',begin:'Empezar',wait:'Esperando jugadores…',opening:'Abriendo el juego…',ready:'Prepárense…',answers:'respuestas',skip:'Mostrar respuesta',scores:'Puntajes',next:'Siguiente pregunta',final:'Resultados finales',again:'Jugar otra vez',in:'¡Ya estás dentro!',look:'Mira la pantalla grande. El juego empieza pronto.',sent:'¡Respuesta enviada!',right:'¡Correcto!',wrong:'Esta vez no',late:'Se acabó el tiempo',ans:'Respuesta',pts:'puntos',place:'Lugar',connecting:'Conectando…',re:'Reconectando…',nogame:'No hay un juego con ese PIN. Revísalo e intenta de nuevo.',net:'No se pudo conectar. Revisa el internet e intenta de nuevo.',lib:'No cargó la conexión. Revisa el internet y recarga la página.',file:'Esta página está abierta como archivo en tu dispositivo, así que otros teléfonos no pueden entrar. Primero súbela a un sitio web.',ended:'El anfitrión cerró el juego.',win:'gana',of:'de',quit:'Terminar juego',sure:'Toca otra vez para terminar',img:'Agregar imagen',chg:'Cambiar imagen',rem:'Quitar imagen',badimg:'No se pudo abrir esa imagen. Prueba con JPG o PNG.',lists:'Tus listas de preguntas',listsp:'Elige una lista para jugar o crea una nueva.',newl:'Nueva lista',lname:'Nombre de la lista',play:'Jugar',ed:'Editar',nq:'preguntas',mine:'Mis preguntas',gen:'Conocimiento general',sv:'Cultura salvadoreña',wo:'Cultura mundial',hp:'Harry Potter',di:'Películas de Disney para niños',unn:'Lista sin nombre',dsure:'Toca otra vez para borrar',nospace:'No queda espacio. Borra una lista o algunas imágenes primero.',addp:'Agregar rompecabezas',pz:'Rompecabezas',pzp:'La imagen sale revuelta en cada teléfono. El primero en armarla gana 1000 puntos.',pcs:'Piezas',ptitle:'¡Arma la imagen!',solo:'Cada quien por su cuenta',t3:'Equipos de 3',t4:'Equipos de 4',mix:'Mezclar equipos',move:'Toca un nombre para pasar a esa persona al siguiente equipo. Si no salen parejos, algunos equipos tienen una persona menos, pero el puntaje sigue siendo justo.',tn:['Equipo Rojo','Equipo Azul','Equipo Verde','Equipo Amarillo','Equipo Morado','Equipo Naranja','Equipo Rosado','Equipo Turquesa','Equipo Blanco','Equipo Café'],yt:'Tu equipo',ytf:'¡Tu equipo la armó primero!',load:'Enviando la imagen a los teléfonos…',how:'Toca dos piezas para cambiarlas de lugar.',first:'la armó primero',you:'¡La armaste primero!',nobody:'Nadie la armó a tiempo',full:'No queda espacio para guardar esta imagen. Quita otra primero.'}};
 // ---------- Starter questions: q, answers, index of the right one ----------
 const START={
 en:[['Which is the largest planet in the Solar System?',['Saturn','Jupiter','Neptune','Earth'],1],['What is the capital of Australia?',['Sydney','Melbourne','Canberra','Perth'],2],['How many legs does a spider have?',['6','8','10','12'],1],['Which country is the poinsettia flower native to?',['Mexico','Spain','Italy','Japan'],0],['Counting Rudolph, how many reindeer pull Santa\'s sleigh?',['7','8','9','12'],2],['Which is the national dish of El Salvador?',['Tacos','Arepas','Ceviche','Pupusas'],3],['Which is the largest ocean?',['Atlantic','Pacific','Indian','Arctic'],1],['A tomato is botanically a fruit.',['True','False'],0]],
@@ -129,6 +136,9 @@ const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const store={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}}};
 const sess={get(k){try{return sessionStorage.getItem(k)}catch{return null}},set(k,v){try{sessionStorage.setItem(k,v)}catch{}}};
+const TC=['#ff8585','#86bcff','#7ddc8a','#ffd23f','#c9adff','#ffab5e','#ffa3d2','#5fded5','#ffffff','#d8b088'];
+const teamName=i=>t.tn[i%10]+(i>9?' '+(Math.floor(i/10)+1):'');
+const chip=i=>`<span class="chip" style="--tc:${TC[i%10]}">${teamName(i)}</span>`;
 const PRE='fam-quiz-night-',READY=3000;
 let lang=store.get('fq-lang')||((navigator.language||'').startsWith('es')?'es':'en'),t=T[lang];
 document.getElementById('flags').innerHTML=Array.from({length:22},(_,i)=>`<i style="--f:${['#ff5c8a','#ffd23f','#ff8a3d','#3fd0c9','#fff'][i%5]}"></i>`).join('');
@@ -166,7 +176,7 @@ const mk=([q,a,c,img])=>({q,a:[...a,'','',''].slice(0,4),c,...(img?{img}:{})});
 const art=(id,qs)=>qs.map((x,i)=>[...x,'art:'+id+':'+ART[id][i]]);
 const blank=()=>mk(['',[],0]);
 const read=k=>{try{const d=JSON.parse(store.get(k));if(Array.isArray(d?.qs)&&d.qs.length)return d}catch{}return null};
-const load=k=>read(k)||{time:20,qs:[blank()]};
+const load=k=>read(k)||{time:30,qs:[blank()]};
 const saveIdx=l=>store.set('fq-lists',JSON.stringify(l));
 const newKey=()=>'fq-l-'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 // The index of lists. First visit: ready-made lists, plus anything saved before lists existed.
@@ -178,20 +188,22 @@ function upgrade(l){if(store.get('fq-v20'))return l;
   for(const x of l)if(x.name==T.en.sv)x.name=T.es.sv;
   saveIdx(l);store.set('fq-v20','1');return l}
 // To ship a new ready-made list, add a row here. Each is added once, so deleted lists stay deleted.
-const SEEDS=[['sv',T.es.sv,SV],['gen',T.es.gen,START.es],['wo',T.es.wo,WORLD.es],['hp','Harry Potter',art('hp',HP.es)],['di',T.es.di,art('di',DIS.es)],['twd','The Walking Dead',art('twd',TWD)],['ani','Animales',ANI],['cap','Países y capitales',CAP],['mat','Matemáticas para niños',MATH,45],['av','Avengers: Endgame',art('av',AVE)],['mon','Puzzles: maravillas del mundo',MON]];
+const SEEDS=[['sv',T.es.sv,SV],['gen',T.es.gen,START.es],['wo',T.es.wo,WORLD.es],['hp','Harry Potter',art('hp',HP.es)],['di',T.es.di,art('di',DIS.es)],['twd','The Walking Dead',art('twd',TWD)],['ani','Animales',ANI],['cap','Países y capitales',CAP],['mat','Matemáticas para niños',MATH],['av','Avengers: Endgame',art('av',AVE)],['mon','Puzzles: maravillas del mundo',MON]];
 function addSeeds(l){let had=['sv','gen','wo','hp','di'];try{const h=JSON.parse(store.get('fq-seeded'));if(Array.isArray(h))had=h}catch{}
   const add=SEEDS.filter(x=>!had.includes(x[0]));if(!add.length)return l;
-  for(const [id,name,qs,time=20] of add){const k=newKey();if(store.set(k,JSON.stringify({time,qs:qs.map(x=>x.kind?x:mk(x))}))){l.push({k,name});had.push(id)}}
+  for(const [id,name,qs,time=30] of add){const k=newKey();if(store.set(k,JSON.stringify({time,qs:qs.map(x=>x.kind?x:mk(x))}))){l.push({k,name});had.push(id)}}
   saveIdx(l);store.set('fq-seeded',JSON.stringify(had));return l}
-function index(){try{const l=JSON.parse(store.get('fq-lists'));if(Array.isArray(l))return addSeeds(upgrade(l))}catch{}
-  const l=read('fq-quiz')?[{k:'fq-quiz',name:t.mine}]:[];saveIdx(l);store.set('fq-seeded','[]');store.set('fq-v20','1');return addSeeds(l)}
+// Once: every saved list moves to 30 seconds. After that, the time chosen in each list is respected.
+function to30(l){if(store.get('fq-t30'))return l;for(const x of l){const d=read(x.k);if(d&&d.time!=30){d.time=30;store.set(x.k,JSON.stringify(d))}}store.set('fq-t30','1');return l}
+function index(){try{const l=JSON.parse(store.get('fq-lists'));if(Array.isArray(l))return to30(addSeeds(upgrade(l)))}catch{}
+  const l=read('fq-quiz')?[{k:'fq-quiz',name:t.mine}]:[];saveIdx(l);store.set('fq-seeded','[]');store.set('fq-v20','1');return to30(addSeeds(l))}
 function lists(){
   const l=index();
   show(`<div class="row"><h1 style="flex:1">${t.lists}</h1><button class="ghost" id="back">${t.back}</button></div><p>${t.listsp}</p>
   <div class="two">${l.map((x,i)=>`<div class="card"><h2 style="font-size:26px">${esc(x.name||t.unn)}</h2><p>${load(x.k).qs.length} ${t.nq}</p><div class="row"><button data-play="${i}">${t.play}</button><button class="quiet" data-ed="${i}">${t.ed}</button><button class="quiet" data-dl="${i}">${t.del}</button></div></div>`).join('')}</div>
   <div class="row" style="margin-top:18px"><button class="big" id="newl">${t.newl}</button></div><div id="ler"></div>`);
   on('back',()=>home());
-  on('newl',()=>{const x={k:newKey(),name:''};if(!store.set(x.k,JSON.stringify({time:20,qs:[blank()]}))||!saveIdx([...l,x]))return $('ler').innerHTML=`<div class="err" role="alert">${t.nospace}</div>`;editor(x.k);$('ln').focus()});
+  on('newl',()=>{const x={k:newKey(),name:''};if(!store.set(x.k,JSON.stringify({time:30,qs:[blank()]}))||!saveIdx([...l,x]))return $('ler').innerHTML=`<div class="err" role="alert">${t.nospace}</div>`;editor(x.k);$('ln').focus()});
   const each=(a,f)=>app.querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>f(l[+b.getAttribute('data-'+a)],b));
   each('ed',x=>editor(x.k));each('play',x=>{editor(x.k);$('go').click()});
   each('dl',(x,b)=>{if(!b.dataset.arm){b.dataset.arm=1;b.textContent=t.dsure;return}
@@ -221,7 +233,7 @@ function editor(key){
     ${location.protocol=='file:'?`<div class="note">${t.file}</div>`:''}
     <div class="card"><p><label for="ln"><b>${t.lname}</b></label><input id="ln" maxlength="40" autocomplete="off" placeholder="${t.unn}" value="${esc(index().find(x=>x.k==key)?.name||'')}"></p><div class="row"><label for="tm">${t.time}</label><select id="tm" style="width:auto">${[10,15,20,30,45,60].map(n=>`<option ${n==d.time?'selected':''}>${n}</option>`).join('')}</select>
     <button class="quiet" id="pst">${t.paste}</button><button class="big" id="go" style="margin-left:auto">${t.start}</button></div>
-    <div id="pbox"></div><div id="eer"></div><p class="small" style="margin-top:14px">${t.editp}</p>
+    <div id="pbox"></div><div id="eer"></div><p class="small" style="margin-top:14px">${t.tteam} ${t.editp}</p>
     ${d.qs.map((x,i)=>`<div class="q"><label for="q${i}"><b>${x.kind?t.pz:t.q} ${i+1}</b></label><input id="q${i}" data-i="${i}" maxlength="160" value="${esc(x.q)}" ${x.kind?`placeholder="${t.ptitle}"`:''}>
     ${x.kind?`<p class="small" style="margin:8px 0">${t.pzp}</p><div class="row"><label for="s${i}">${t.pcs}</label><select id="s${i}" data-i="${i}" data-s="1" style="width:auto">${SIZES.map(z=>`<option value="${z}" ${z==sizeOf(x.size)?'selected':''}>${cells(z)}</option>`).join('')}</select></div>`:x.a.map((s,j)=>`<div class="ans"><input type="radio" name="c${i}" data-i="${i}" data-c="${j}" aria-label="${t.a} ${j+1}" ${x.c==j?'checked':''}><input data-i="${i}" data-j="${j}" id="a${i}_${j}" maxlength="80" aria-label="${t.a} ${j+1}" placeholder="${t.a} ${j+1}" value="${esc(s)}"></div>`).join('')}
     <div class="row" style="margin-top:10px">${okImg(x.img)?`<img class="thumb" src="${okImg(x.img)}" alt="">`:''}<button class="quiet" data-img="${i}">${x.img?t.chg:t.img}</button>${x.img?`<button class="quiet" data-rem="${i}">${t.rem}</button>`:''}${i?`<button class="quiet" data-up="${i}">${t.up}</button>`:''}<button class="quiet" data-del="${i}">${t.del}</button></div><div id="ie${i}"></div></div>`).join('')}
@@ -247,20 +259,35 @@ function editor(key){
   };draw()}
 
 // ---------- Host ----------
-function host(qs,secs){
+const TEAMSECS=45;
+function host(qs,solo){
+  let secs=solo;
   if(!window.Peer)return home(t.lib);
   show(`<h2>${t.opening}</h2>`);awake();
   const P=new Map();let pin,peer,stage='lobby',n=-1,end=0,timer=0,closed=false,tries=0,perm=[],winner=null,loadT=0;
-  const rank=()=>[...P.values()].sort((a,b)=>b.score-a.score);
+  // ---- Teams: size 0 means everyone plays alone. A team earns the average of its members who are present ----
+  let size=[3,4].includes(+store.get('fq-team'))?+store.get('fq-team'):0,teams=[],byHand=false;
+  const members=i=>[...P.values()].filter(p=>p.team===i);
+  const need=()=>Math.max(2,Math.ceil(online().length/size));
+  const mix=()=>{byHand=false;P.forEach(p=>p.team=null);if(!size){teams=[];return}
+    teams=Array.from({length:need()},()=>({score:0,gain:0}));const l=online();for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}l.forEach((p,i)=>p.team=i%teams.length)};
+  const seat=p=>{if(!size||p.team!=null)return;
+    if(stage=='lobby'&&!byHand&&need()!=teams.length){mix();all();return}
+    let b=0;teams.forEach((_,i)=>{if(members(i).length<members(b).length)b=i});
+    if(stage=='lobby'&&members(b).length>=size){teams.push({score:0,gain:0});b=teams.length-1}p.team=b};
+  const teamPoints=()=>teams.forEach((x,i)=>{const m=members(i).filter(p=>p.conn||p.pick!==null);x.gain=m.length?Math.round(m.reduce((a,p)=>a+p.gain,0)/m.length):0;x.score+=x.gain});
+  const mine=p=>size&&teams[p.team]?teams[p.team]:p;
+  const won=p=>!!winner&&(p===winner||(size>0&&p.team!=null&&p.team===winner.team));
+  const rank=()=>(size?teams.map((x,i)=>({name:teamName(i),score:x.score,mem:members(i).map(p=>p.name).join(', ')})).filter(x=>x.mem):[...P.values()]).sort((a,b)=>b.score-a.score);
   const online=()=>[...P.values()].filter(p=>p.conn);
-  const viewFor=p=>{const x=qs[n],v={k:'state',s:stage,n:n+1,of:qs.length,score:p.score,name:p.name};
+  const viewFor=p=>{const x=qs[n],v={k:'state',s:stage,n:n+1,of:qs.length,score:mine(p).score,name:p.name,team:size?p.team:null};
     if(stage=='ready')v.q=x.q;
     if(stage=='q')Object.assign(v,{q:x.q,a:x.a,left:Math.max(0,end-Date.now()),total:secs*1000,mine:p.pick});
     if(stage=='load')v.q=x.q;
     if(stage=='puz')Object.assign(v,{q:x.q,size:x.size,perm,left:Math.max(0,end-Date.now()),total:ptime(x)});
-    if(stage=='reveal'&&x.kind)Object.assign(v,{puz:1,ok:p===winner,gain:p.gain,who:winner?.name||''});
-    else if(stage=='reveal')Object.assign(v,{ok:p.pick===x.c,mine:p.pick,gain:p.gain,ans:x.a[x.c],icon:x.c});
-    if(stage=='reveal'||stage=='board'||stage=='end'){const r=rank();v.place=1+r.filter(o=>o.score>p.score).length;v.all=r.length}
+    if(stage=='reveal'&&x.kind)Object.assign(v,{puz:1,ok:won(p),gain:p.gain,who:winner?.name||''});
+    else if(stage=='reveal')Object.assign(v,{ok:p.pick===x.c,mine:p.pick,gain:p.gain,tg:mine(p).gain,ans:x.a[x.c],icon:x.c});
+    if(stage=='reveal'||stage=='board'||stage=='end'){const r=rank();v.place=1+r.filter(o=>o.score>mine(p).score).length;v.all=r.length}
     return v};
   const send=p=>{if(p.conn?.open)try{p.conn.send(viewFor(p))}catch{}};
   const all=()=>P.forEach(send);
@@ -275,13 +302,13 @@ function host(qs,secs){
     peer.on('disconnected',()=>{if(!closed)setTimeout(()=>{if(!closed&&!peer.destroyed&&peer.disconnected)peer.reconnect()},1500)});
     peer.on('error',e=>{if(e.type=='unavailable-id'&&!P.size&&tries++<5){peer.destroy();connect()}else if(!P.size&&!$('pinbox')&&['network','server-error','browser-incompatible','socket-error'].includes(e.type)){closed=true;peer.destroy();home(t.net)}});
     peer.on('connection',c=>{let me=null;
-      c.on('data',m=>{if(!m||typeof m!='object')return;
+      c.on('data',m=>{if(!m||typeof m!='object')return;c.seen=Date.now();
         if(m.k=='ping')return void c.send({k:'pong'});
         if(m.k=='join'&&!me&&typeof m.id=='string'&&m.id.length<40){
           me=P.get(m.id);
           if(!me){let nm=String(m.name||'').trim().slice(0,16)||'?',b=nm,i=2;const used=new Set([...P.values()].map(p=>p.name.toLowerCase()));while(used.has(nm.toLowerCase()))nm=b+' '+i++;
-            me={name:nm,score:0,pick:null,gain:0,conn:null};P.set(m.id,me)}
-          const old=me.conn;me.conn=c;if(old&&old!==c)old.close();
+            me={name:nm,score:0,pick:null,gain:0,conn:null,team:null};P.set(m.id,me)}
+          const old=me.conn;me.conn=c;if(old&&old!==c)old.close();seat(me);
           send(me);if(['load','ready','puz'].includes(stage)&&qs[n].kind)sendPic(me);if(stage=='lobby')people();if(stage=='q')count();return}
         if(m.k=='got'&&me&&m.n===n+1){me.got=m.n;return loaded()}
         if(m.k=='fix'&&me&&stage=='puz'&&m.n===n+1&&solves(m.mv))return revealPuz(me);
@@ -289,16 +316,21 @@ function host(qs,secs){
           me.pick=m.i;const left=Math.max(0,end-Date.now());me.gain=m.i===qs[n].c?500+Math.round(500*left/(secs*1000)):0;send(me);count()}});
       const gone=()=>{if(me&&me.conn===c){me.conn=null;if(stage=='lobby')people();if(stage=='q')count();loaded()}};
       c.on('close',gone);c.on('error',gone)})};
+  const sweep=setInterval(()=>{if(closed)return clearInterval(sweep);P.forEach(p=>{const c=p.conn;if(c&&Date.now()-(c.seen||0)>12000){p.conn=null;try{c.close()}catch{}if(stage=='lobby')people();if(stage=='q')count();loaded()}})},2000);
   const quit=()=>{let armed=false;on('quit',()=>{if(!armed){armed=true;$('quit').textContent=t.sure;return}
     closed=true;clearInterval(timer);clearTimeout(loadT);P.forEach(p=>{try{p.conn?.send({k:'bye'})}catch{}});setTimeout(()=>peer.destroy(),400);window.onbeforeunload=null;lists()})};
-  const people=()=>{const l=[...P.values()];if(!$('ppl'))return;$('ppl').innerHTML=l.length?l.map(p=>`<span class="${p.conn?'':'off'}">${esc(p.name)}</span>`).join(''):t.wait;$('cnt').textContent=l.length+' '+t.players;$('beg').disabled=!online().length};
+  const people=()=>{const l=[...P.values()];if(!$('ppl'))return;for(const [id,z] of [['m0',0],['m3',3],['m4',4]])$(id)?.setAttribute('aria-pressed',size==z);$('tmix').hidden=$('tmv').hidden=!size;$('ppl').className=size&&l.length?'teams':'names';
+    if(size&&l.length){$('ppl').innerHTML=teams.map((_,i)=>`<div class="team" style="--tc:${TC[i%10]}"><h3>${teamName(i)}</h3>${[...P].filter(([,p])=>p.team===i).map(([id,p])=>`<button type="button" data-mv="${esc(id)}" class="${p.conn?'':'off'}">${esc(p.name)}</button>`).join('')}</div>`).join('');
+      for(const b of $('ppl').querySelectorAll('[data-mv]'))b.onclick=()=>{const p=P.get(b.dataset.mv);if(!p)return;byHand=true;p.team=(p.team+1)%teams.length;send(p);people()}}
+    else $('ppl').innerHTML=l.length?l.map(p=>`<span class="${p.conn?'':'off'}">${esc(p.name)}</span>`).join(''):t.wait;$('cnt').textContent=l.length+' '+t.players;$('beg').disabled=!online().length};
   function lobby(){stage='lobby';const url=location.href.split('#')[0],full=url+'#'+pin;
     show(`<div class="two" style="align-items:center"><div><p>${t.joinat} <b><a href="${esc(full)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\//,''))}</a></b></p><div>${t.pin}</div><div class="pin" id="pinbox">${pin}</div></div><div id="qr"></div></div>
     ${location.protocol=='file:'?`<div class="note">${t.file}</div>`:''}
-    <div class="row" style="margin-top:20px"><h2 id="cnt" style="flex:1"></h2><button class="ghost" id="quit">${t.quit}</button><button class="big" id="beg">${t.begin}</button></div><div class="names" id="ppl" aria-live="polite"></div>`);
+    <div class="row" style="margin-top:20px"><h2 id="cnt" style="flex:1"></h2><button class="ghost" id="quit">${t.quit}</button><button class="big" id="beg">${t.begin}</button></div><div class="row modes" style="margin-top:16px"><button id="m0">${t.solo}</button><button id="m3">${t.t3}</button><button id="m4">${t.t4}</button><button class="quiet" id="tmix" hidden>${t.mix}</button></div><p class="small" id="tmv" style="margin:12px 0 0" hidden>${t.move}</p><div class="names" id="ppl" aria-live="polite"></div>`);
+    for(const z of [0,3,4])on('m'+z,()=>{size=z;store.set('fq-team',z);mix();all();people()});on('tmix',()=>{mix();all();people()});
     if(window.qrcode&&location.protocol!='file:')try{const q=qrcode(0,'M');q.addData(full);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:4,margin:12,scalable:true})}catch{}
     on('beg',()=>{window.onbeforeunload=e=>e.preventDefault();ask()});quit();people()}
-  function ask(){n++;P.forEach(p=>{p.pick=null;p.gain=0;p.got=0});
+  function ask(){n++;secs=size?TEAMSECS:solo;P.forEach(p=>{p.pick=null;p.gain=0;p.got=0});
     if(!qs[n].kind)return ready();
     winner=null;stage='load';perm=scramble(cells(qs[n].size));all();P.forEach(sendPic);
     show(`<p>${t.q} ${n+1} ${t.of} ${qs.length}</p><div class="card center" style="padding:44px 20px"><h2>${esc(qs[n].q)}</h2></div><p class="center" style="margin-top:20px;font-size:24px">${t.load}</p>`);
@@ -307,8 +339,8 @@ function host(qs,secs){
     show(`<p>${t.q} ${n+1} ${t.of} ${qs.length}</p><div class="card center" style="padding:30px 20px">${qs[n].kind?'':pic(qs[n])}<h2>${esc(qs[n].q)}</h2></div><p class="center" style="margin-top:20px;font-size:24px">${t.ready}</p>`);
     setTimeout(()=>{if(!closed&&stage=='ready')open()},READY)}
   const options=(x,rev,cn)=>`<div class="opts">${x.a.map((s,i)=>`<div class="opt ${rev?(i==x.c?'right':'dim'):''}" style="background:var(--c${i})">${ICON[i]}<span>${esc(s)}</span>${rev?`<b>${cn[i]}</b>`:''}</div>`).join('')}</div>`;
-  function revealPuz(w){if(stage!='puz')return;clearInterval(timer);stage='reveal';winner=w;if(w){w.gain=1000;w.score+=1000}all();const x=qs[n];
-    show(`<div class="center"><h1>${w?`${esc(w.name)} ${t.first}`:t.nobody}</h1>${w?`<p style="font-size:24px">+1000 ${t.pts}</p>`:''}</div><div class="card center">${pic(x)}<h2>${esc(x.q)}</h2></div><div class="center" style="margin-top:22px"><button class="big" id="nx">${n+1<qs.length?t.scores:t.final}</button></div>`);
+  function revealPuz(w){if(stage!='puz')return;clearInterval(timer);stage='reveal';winner=w;if(w){P.forEach(p=>{if(won(p)){p.gain=1000;p.score+=1000}});if(size)teams[w.team].score+=1000}all();const x=qs[n];
+    show(`<div class="center"><h1>${w?`${esc(w.name)} ${t.first}`:t.nobody}</h1>${w&&size?`<p style="font-size:26px">${chip(w.team)}</p>`:''}${w?`<p style="font-size:24px">+1000 ${t.pts}</p>`:''}</div><div class="card center">${pic(x)}<h2>${esc(x.q)}</h2></div><div class="center" style="margin-top:22px"><button class="big" id="nx">${n+1<qs.length?t.scores:t.final}</button></div>`);
     on('nx',n+1<qs.length?board:finish);$('nx').focus()}
   function openPuz(){const x=qs[n],T0=ptime(x);stage='puz';end=Date.now()+T0;all();
     show(`<div class="row"><p style="flex:1;margin:0">${t.q} ${n+1} ${t.of} ${qs.length}</p><button class="ghost" id="skip">${t.skip}</button></div><div class="card center" style="margin-top:14px"><h2 style="margin-bottom:14px">${esc(x.q)}</h2><img class="pic" style="max-height:48vh;margin-bottom:0" src="${x.img}" alt=""></div><div class="row" style="flex-wrap:nowrap"><div class="bar" style="flex:1"><i id="tb"></i></div><b id="sec" style="font-size:30px;margin-top:16px;min-width:56px;text-align:right"></b></div>`);
@@ -319,7 +351,7 @@ function host(qs,secs){
     on('skip',reveal);count();clearInterval(timer);
     const tick=()=>{const l=end-Date.now();if(l<=0)return reveal();$('tb').style.width=l/(secs*10)+'%';$('sec').textContent=Math.ceil(l/1000)};timer=setInterval(tick,100);tick()}
   function count(){const o=online(),g=[...P.values()].filter(p=>p.pick!==null).length;if($('got'))$('got').textContent=g+' '+t.answers;if(o.length&&o.every(p=>p.pick!==null))reveal()}
-  function reveal(){if(stage!='q')return;clearInterval(timer);stage='reveal';P.forEach(p=>p.score+=p.gain);all();const x=qs[n],cn=x.a.map((_,i)=>[...P.values()].filter(p=>p.pick===i).length);
+  function reveal(){if(stage!='q')return;clearInterval(timer);stage='reveal';P.forEach(p=>p.score+=p.gain);teamPoints();all();const x=qs[n],cn=x.a.map((_,i)=>[...P.values()].filter(p=>p.pick===i).length);
     show(`<div class="card center">${pic(x)}<h2>${esc(x.q)}</h2></div>${options(x,true,cn)}<div class="center" style="margin-top:22px"><button class="big" id="nx">${n+1<qs.length?t.scores:t.final}</button></div>`);
     on('nx',n+1<qs.length?board:finish);$('nx').focus()}
   const list=k=>`<ol class="board">${rank().slice(0,k).map(p=>`<li><b>${1+rank().filter(o=>o.score>p.score).length}</b><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`;
@@ -327,10 +359,10 @@ function host(qs,secs){
   function finish(){stage='end';window.onbeforeunload=null;const r=rank(),w=r.filter(p=>p.score==r[0]?.score).map(p=>esc(p.name)).join(' + ');
     const place=p=>1+r.filter(o=>o.score>p.score).length,wait=calm()?0:2600;
     // Third, second, then first; tied players share the same step height and number
-    const step=i=>{const p=r[i];return p?`<div class="p${place(p)}" style="animation-delay:${[1.9,1.1,.3][i]}s"><b>${esc(p.name)}</b><p>${p.score} ${t.pts}</p><i>${place(p)}</i></div>`:'<span></span>'};
-    show(`<div class="center"><h1 class="champ" style="animation-delay:${wait/1000}s">${w} ${t.win}</h1></div><div class="podium">${step(1)}${step(0)}${step(2)}</div>${r.length>3?`<ol class="board rest">${r.slice(3).map(p=>`<li><b>${place(p)}</b><span>${esc(p.name)}</span><b>${p.score}</b></li>`).join('')}</ol>`:''}<div class="row"><button class="big" id="ag">${t.again}</button><button class="ghost" id="quit">${t.quit}</button></div>`);
+    const step=i=>{const p=r[i];return p?`<div class="p${place(p)}" style="animation-delay:${[1.9,1.1,.3][i]}s"><b>${esc(p.name)}</b>${p.mem?`<p class="small" style="margin:4px 0 0;font-size:15px;overflow-wrap:anywhere">${esc(p.mem)}</p>`:''}<p>${p.score} ${t.pts}</p><i>${place(p)}</i></div>`:'<span></span>'};
+    show(`<div class="center"><h1 class="champ" style="animation-delay:${wait/1000}s">${w} ${t.win}</h1></div><div class="podium">${step(1)}${step(0)}${step(2)}</div>${r.length>3?`<ol class="board rest">${r.slice(3).map(p=>`<li><b>${place(p)}</b><span>${esc(p.name)}${p.mem?`<br><small>${esc(p.mem)}</small>`:''}</span><b>${p.score}</b></li>`).join('')}</ol>`:''}<div class="row"><button class="big" id="ag">${t.again}</button><button class="ghost" id="quit">${t.quit}</button></div>`);
     const now=n;setTimeout(()=>{if(closed||stage!='end'||n!==now)return;all();confetti()},wait);
-    on('ag',()=>{n=-1;P.forEach((p,id)=>{p.score=0;p.pick=null;p.gain=0;if(!p.conn)P.delete(id)});lobby();all()});quit()}
+    on('ag',()=>{n=-1;P.forEach((p,id)=>{p.score=0;p.pick=null;p.gain=0;if(!p.conn)P.delete(id)});teams.forEach(x=>{x.score=0;x.gain=0});lobby();all()});quit()}
   connect()}
 
 // ---------- Player ----------
@@ -351,20 +383,20 @@ function play(pin,name){
     p.on('error',e=>{if(p!==peer)return;if(e.type=='peer-unavailable'&&!seen)return stop(t.nogame);again()})}
   const beat=setInterval(()=>{if(!conn?.open)return;if(Date.now()-alive>(last?.s=='load'?25000:11000)){alive=Date.now();return again()}try{conn.send({k:'ping'})}catch{}},3000);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!over)awake()});
-  function view(m){last=m;m.at=Date.now();clearInterval(raf);const foot=`<div class="row" style="margin-top:18px"><b style="flex:1">${esc(m.name)}</b><b>${m.score|0} ${t.pts}</b></div>`;
+  function view(m){last=m;m.at=Date.now();const tm=Number.isInteger(m.team)&&m.team>=0;clearInterval(raf);const foot=`<div class="row" style="margin-top:18px"><b style="flex:1">${esc(m.name)}${tm?" "+chip(m.team):""}</b><b>${m.score|0} ${t.pts}</b></div>`;
     const mood=(h,p='',c='')=>show(`<div class="mood center ${c}"><h1>${h}</h1><p style="font-size:21px;margin:0">${p}</p></div>${foot}`);
     if(m.s=='lobby'){pz=null;pics={}}
     if(m.s=='load')return mood(esc(m.q),t.how);
     if(m.s=='puz')return puzzle(m,foot,mood);
-    if(m.s=='reveal'&&m.puz)return mood(m.ok?t.you:m.who?`${esc(m.who)} ${t.first}`:t.nobody,m.ok?`+${m.gain|0} ${t.pts}`:'',m.ok?'ok':'no');
-    if(m.s=='lobby')return mood(t.in,t.look);
+    if(m.s=='reveal'&&m.puz)return mood(m.ok?(tm?t.ytf:t.you):m.who?`${esc(m.who)} ${t.first}`:t.nobody,m.ok?`+${m.gain|0} ${t.pts}`:'',m.ok?'ok':'no');
+    if(m.s=='lobby')return mood(t.in,(tm?`${t.yt}: ${chip(m.team)}<br><br>`:'')+t.look);
     if(m.s=='ready')return mood(t.ready,esc(m.q));
     if(m.s=='q'){if(m.mine!==null)return mood(t.sent);
       show(`<p>${t.q} ${m.n|0} ${t.of} ${m.of|0}</p><h2>${esc(m.q)}</h2><div class="bar"><i id="tb"></i></div><div class="opts">${m.a.slice(0,4).map((s,i)=>`<button class="opt" data-p="${i}" style="background:var(--c${i})">${ICON[i]}<span>${esc(s)}</span></button>`).join('')}</div>${foot}`);
       const e=Date.now()+m.left,f=()=>{const b=$('tb');if(b)b.style.width=Math.max(0,(e-Date.now())/m.total*100)+'%'};raf=setInterval(f,100);f();
       for(const b of app.querySelectorAll('[data-p]'))b.onclick=()=>{if(!conn?.open)return;conn.send({k:'pick',n:m.n,i:+b.dataset.p});for(const o of app.querySelectorAll('[data-p]')){o.disabled=true;o.classList.toggle('dim',o!==b)}};
       return}
-    if(m.s=='reveal')return mood(m.ok?t.right:m.mine===null?t.late:t.wrong,m.ok?`+${m.gain|0} ${t.pts}`:`${t.ans}: ${esc(m.ans)}`,m.ok?'ok':'no');
+    if(m.s=='reveal')return mood(m.ok?t.right:m.mine===null?t.late:t.wrong,(m.ok?`+${m.gain|0} ${t.pts}`:`${t.ans}: ${esc(m.ans)}`)+(tm?`<br><br>${chip(m.team)} +${m.tg|0}`:''),m.ok?'ok':'no');
     mood(`${t.place} ${m.place|0} ${t.of} ${m.all|0}`,m.s=='end'?t.final:'',m.s=='end'&&m.place===1?'ok':'');if(m.s=='end'&&m.place===1)confetti()}
   function puzzle(m,foot,mood){const im=pics[m.n];if(!im)return mood(t.connecting);
     const z=sizeOf(m.size),X=z==6?(im.r>=1?3:2):z,Y=cells(z)/X;
